@@ -1,0 +1,707 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    /* Abstract flowing waves background matching the image */
+    radial-gradient(ellipse at top left, rgba(255, 206, 84, 0.8) 0%, transparent 50%),
+    radial-gradient(ellipse at top right, rgba(255, 107, 107, 0.8) 0%, transparent 50%),
+    radial-gradient(ellipse at center left, rgba(72, 219, 251, 0.8) 0%, transparent 50%),
+    radial-gradient(ellipse at center right, rgba(247, 37, 133, 0.8) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(181, 23, 158, 0.8) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(114, 9, 183, 0.8) 0%, transparent 50%),
+    radial-gradient(ellipse at center, rgba(72, 219, 251, 0.4) 0%, transparent 70%),
+    /* Base flowing gradient */
+    linear-gradient(135deg,
+      #ff9a9e 0%,
+      #fecfef 15%,
+      #fecfef 25%,
+      #a8edea 35%,
+      #fed6e3 45%,
+      #c8a2c8 55%,
+      #a8c8ec 65%,
+      #ffd1dc 75%,
+      #c8a8ff 85%,
+      #a8ffa8 95%,
+      #ffd700 100%);
+  background-size: 800px 600px, 700px 500px, 600px 800px, 900px 400px, 500px 700px, 750px 550px, 1000px 800px, 100% 100%;
+  background-attachment: fixed;
+  animation: backgroundFlow 30s ease-in-out infinite;
+  min-height: 100vh;
+  color: #333;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Abstract Flowing Overlay Animation */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    /* Floating light particles */
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.6) 2px, transparent 2px),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+    radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.8) 3px, transparent 3px),
+    radial-gradient(circle at 90% 60%, rgba(255, 255, 255, 0.5) 2px, transparent 2px),
+    radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.7) 2.5px, transparent 2.5px),
+    /* Soft wave overlays */
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 35%);
+  background-size: 200px 200px, 150px 150px, 300px 300px, 250px 250px, 180px 180px, 600px 400px, 500px 300px;
+  animation: floatingWaves 25s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Animated Wave Layers */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 120%;
+  height: 120%;
+  background-image:
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(255, 255, 255, 0.03) 4px),
+    repeating-linear-gradient(90deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(255, 255, 255, 0.03) 4px);
+  background-size: 50px 50px, 50px 50px;
+  animation: waveMotion 25s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: center center;
+}
+
+/* Keyframe animations */
+@keyframes floatingWaves {
+
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+
+  25% {
+    transform: translateY(-15px) translateX(10px) scale(1.05) rotate(1deg);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translateY(-25px) translateX(-5px) scale(1.1) rotate(-0.5deg);
+    opacity: 0.9;
+  }
+
+  75% {
+    transform: translateY(-10px) translateX(-15px) scale(1.02) rotate(0.8deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes backgroundFlow {
+
+  0%,
+  100% {
+    background-position: 0% 50%, 100% 50%, 0% 0%, 50% 100%, 100% 0%, 0% 100%, 50% 50%, 0% 0%;
+  }
+
+  25% {
+    background-position: 25% 25%, 75% 75%, 50% 25%, 25% 75%, 75% 25%, 25% 25%, 75% 75%, 50% 50%;
+  }
+
+  50% {
+    background-position: 100% 0%, 0% 100%, 100% 50%, 0% 0%, 50% 50%, 100% 50%, 0% 0%, 100% 100%;
+  }
+
+  75% {
+    background-position: 75% 75%, 25% 25%, 75% 75%, 75% 25%, 25% 75%, 75% 75%, 25% 25%, 50% 0%;
+  }
+}
+
+@keyframes waveMotion {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  25% {
+    transform: translate(-10px, -10px) rotate(90deg) scale(1.05);
+  }
+
+  50% {
+    transform: translate(10px, -5px) rotate(180deg) scale(0.95);
+  }
+
+  75% {
+    transform: translate(-5px, 10px) rotate(270deg) scale(1.1);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(360deg) scale(1);
+  }
+}
+
+/* Additional floating orbs */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+}
+
+/* Floating decorative elements */
+.floating-element {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-element:nth-child(1) {
+  top: 10%;
+  left: 10%;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(144, 238, 144, 0.3) 0%, transparent 70%);
+  animation: float 6s ease-in-out infinite, pulse 4s ease-in-out infinite;
+}
+
+.floating-element:nth-child(2) {
+  top: 60%;
+  right: 15%;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(152, 251, 152, 0.4) 0%, transparent 70%);
+  animation: float 8s ease-in-out infinite reverse, pulse 3s ease-in-out infinite;
+}
+
+.floating-element:nth-child(3) {
+  bottom: 20%;
+  left: 20%;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(173, 255, 173, 0.3) 0%, transparent 70%);
+  animation: float 10s ease-in-out infinite, pulse 5s ease-in-out infinite;
+}
+
+.App {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header Styles */
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+  color: rgb(11, 9, 9);
+}
+
+.app-header h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin-bottom: 15px;
+  text-shadow:
+    2px 2px 4px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(14, 2, 250, 0.778),
+    0 0 40px rgba(211, 234, 8, 0.4);
+  background: linear-gradient(45deg, #08ea84, #2ad4c9, #45b7d1, #96ceb4, #00ff7f, #32cd32);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease-in-out infinite, titlePulse 4s ease-in-out infinite;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+}
+
+.app-header h1::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: linear-gradient(45deg, rgba(8, 234, 132, 0.2), rgba(42, 212, 201, 0.2));
+  border-radius: 15px;
+  z-index: -1;
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes titleGlow {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes gradientShift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.app-header p {
+  font-size: 1.3rem;
+  font-weight: 500;
+  opacity: 0.9;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(90deg, #2d3748, #4a5568, #2d3748);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: subtitleShimmer 6s ease-in-out infinite;
+  letter-spacing: 0.5px;
+}
+
+.ai-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 10px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  animation: aiPulse 3s ease-in-out infinite;
+}
+
+@keyframes aiPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  }
+
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+  }
+}
+
+@keyframes subtitleShimmer {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Upload Section */
+.upload-section {
+  background: rgba(120, 241, 223, 0.94);
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(9, 0, 0, 0.838);
+}
+
+.upload-section h2 {
+  color: #01040a;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.upload-section textarea {
+  width: 100%;
+  padding: 20px;
+  border: 2px solid #000204;
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: inherit;
+  margin: 15px 0;
+  resize: vertical;
+  transition: all 0.3s ease;
+  background: #f8fafc;
+}
+
+.upload-section textarea:focus {
+  outline: none;
+  border-color: #090b01;
+  background: rgb(238, 235, 235);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.upload-buttons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.file-upload-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #f06603 100%);
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(11, 53, 238, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-primary:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(14, 248, 6, 0.878);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* File Input Styling */
+input[type="file"] {
+  padding: 15px 20px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  color: #4a5568;
+  font-family: inherit;
+  width: 100%;
+  max-width: 300px;
+}
+
+input[type="file"]:hover {
+  border-color: #030408;
+  background: #e6f3ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+input[type="file"]:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* File input label styling */
+.file-input-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.file-input-label {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 12px 20px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+  font-size: 14px;
+  text-align: center;
+  min-width: 250px;
+}
+
+.file-input-label:hover {
+  background: #e6f3ff;
+  border-color: #9af507;
+  color: #667eea;
+}
+
+/* Results Grid */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 25px;
+}
+
+/* Result Cards */
+.result-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.result-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.result-card h3 {
+  color: #2d3748;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid transparent;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-image: linear-gradient(90deg, #667eea, #764ba2) 1;
+  font-weight: 600;
+}
+
+.content-box {
+  min-height: 150px;
+  color: #4a5568;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* Keywords Styling */
+.keyword-tag {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 6px 4px;
+  display: inline-block;
+  box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.keyword-tag:hover {
+  transform: scale(1.05);
+}
+
+/* MCQ Styling */
+.mcq-item {
+  margin-bottom: 25px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.mcq-item:last-child {
+  margin-bottom: 0;
+}
+
+.mcq-item p {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.mcq-options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mcq-options .option,
+.mcq-options .correct-answer {
+  margin: 10px 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #e2e8f0;
+}
+
+.mcq-options .option:hover {
+  background-color: #edf2f7;
+  border-color: #cbd5e0;
+  transform: translateX(5px);
+}
+
+.mcq-options .correct-answer {
+  background-color: #f0fff4;
+  border-color: #68d391;
+  color: #22543d;
+  font-weight: 500;
+}
+
+.mcq-options .correct-answer:hover {
+  background-color: #e6fffa;
+  border-color: #4fd1c7;
+  transform: translateX(5px);
+}
+
+.option-letter {
+  font-weight: bold;
+  color: #667eea;
+  margin-right: 10px;
+  min-width: 25px;
+}
+
+.correct-answer .option-letter {
+  color: #38a169;
+}
+
+.correct-indicator {
+  color: #38a169;
+  font-weight: bold;
+  font-size: 18px;
+  margin-left: 10px;
+}
+
+/* Option text styling */
+.mcq-options li {
+  color: #4a5568;
+  line-height: 1.5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .App {
+    padding: 15px;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .upload-section {
+    padding: 20px;
+  }
+
+  .upload-section textarea {
+    font-size: 14px;
+  }
+
+  .upload-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Loading Animation */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(102, 126, 234, 0.3);
+  border-radius: 50%;
+  border-top-color: #7ceb05;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fade-in Animation */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
